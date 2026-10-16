@@ -1,0 +1,21 @@
+# Copyright 2026 The Lynx Authors. All rights reserved.
+# Licensed under the Apache License Version 2.0 that can be found in the
+# LICENSE file in the root directory of this source tree.
+
+import("../../common/config.gni")
+
+# Share border drawing with recording backends without depending on UI state.
+source_set("border_painter") {
+  sources = [
+    "border_painter.cc",
+    "border_painter.h",
+    "border_side.h",
+  ]
+
+  configs += [ "../../:config" ]
+  public_deps = [ "../../gfx" ]
+
+  if (!enable_skity) {
+    public_deps += [ "//third_party/skia" ]
+  }
+}

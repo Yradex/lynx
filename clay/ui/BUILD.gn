@@ -166,6 +166,7 @@ source_set("ui") {
     "../fml:fml",
     "../net:net",
     "../third_party/txt",
+    "painter:border_painter",
   ]
 
   public_configs = [
